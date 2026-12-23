@@ -8,7 +8,15 @@ File : C:\windows\syswow64\gdiplus.dll
 Reason : NO_SIGNATURE
 ```
 
-คู่มือนี้ใช้เครื่องมือ [line-linux](https://github.com/xullul/line-linux) ของคุณ xullul เป็นหลัก แล้วเพิ่มคำอธิบายภาษาไทย การตั้งฟอนต์ไทย และวิธีแก้ปัญหาที่เจอจากการติดตั้งจริง
+## เครดิต
+
+คู่มือนี้เกิดขึ้นได้เพราะงานของคนเหล่านี้ ขอขอบคุณมาก
+
+- **[xullul/line-linux](https://github.com/xullul/line-linux)**: เครื่องมือหลักที่ทำให้ LINE ใช้งานบน Linux ได้ ทั้งการเซ็นไฟล์ แพตช์รูปภาพ และตัวติดตั้ง เป็นผลงานของคุณ xullul
+- **กลุ่ม Line Thai Linux User Community**: ผู้เขียนโพสต์วิธีติดตั้งภาษาไทยที่เป็นจุดเริ่มต้นของคู่มือนี้
+- **[michaelyshung/line-desktop](https://github.com/michaelyshung/line-desktop)**: แนวทางการแทนที่ฟอนต์
+
+สิ่งที่ repo นี้เพิ่มเข้ามาคือคำอธิบายภาษาไทย สคริปต์ตั้งฟอนต์ไทยและขนาดหน้าจอ และวิธีแก้ปัญหาที่เจอจากการติดตั้งจริง
 
 > **ไม่ใช่โปรเจกต์ทางการ** ไม่เกี่ยวข้องกับ LY Corporation, WineHQ หรือ line-linux และไม่มีไฟล์ของ LINE หรือ Wine อยู่ใน repo นี้
 
@@ -165,8 +173,6 @@ rm ~/.local/share/line-linux/prefix/.line-linux-signed
 
 คำสั่งนี้เก็บโปรแกรม LINE และข้อมูลไว้ที่ `~/.local/share/line-linux/prefix` ลบโฟลเดอร์นั้นเองได้ถ้าไม่ต้องการแล้ว
 
-## เครดิต
+## สัญญาอนุญาต
 
-- [xullul/line-linux](https://github.com/xullul/line-linux): การเซ็นไฟล์ แพตช์รูปภาพ และเครื่องมือหลักทั้งหมด
-- [michaelyshung/line-desktop](https://github.com/michaelyshung/line-desktop): แนวทางการแทนที่ฟอนต์
-- ผู้เขียนโพสต์วิธีติดตั้งในกลุ่ม Line Thai Linux User Community
+[MIT](LICENSE) สำหรับคู่มือและสคริปต์ใน repo นี้เท่านั้น line-linux, Wine และ LINE มีสัญญาอนุญาตของตัวเอง
