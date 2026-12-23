@@ -155,6 +155,35 @@ Wine ที่ใช้ยังไม่มีแพตช์ ดู[ขั้�
 
 ถ้าเปิด "Run LINE when Windows starts" ไว้ LINE จะเปิดตัวเองระหว่างอัปเดต Wine ก่อนที่ไฟล์จะถูกเซ็น ให้กด Cancel, ปิด LINE, ปิดตัวเลือกนี้ แล้วเซ็นใหม่
 
+### ไอคอน LINE ในแถบด้านข้างเป็นรูปเฟืองสีเทา
+
+line-linux รุ่นที่ใช้ในคู่มือนี้หาไอคอนในโฟลเดอร์ `bin/current` แต่ LINE 26.7 ที่ติดตั้งใหม่ใช้โฟลเดอร์ชื่อตามเลขรุ่น จึงไม่ได้ก๊อปไอคอนมา ให้ก๊อปเอง
+
+```bash
+icons=~/.local/share/icons/hicolor
+mkdir -p "$icons/256x256/apps"
+cp "$(find ~/.local/share/line-linux/prefix/drive_c/users/*/AppData/Local/LINE/bin \
+  -name 'Square44x44Logo.targetsize-256.png' | sort -V | tail -1)" \
+  "$icons/256x256/apps/line-messenger.png"
+gtk-update-icon-cache -f -t "$icons"
+```
+
+หน้าต่างดูรูปเป็นอีกโปรแกรมหนึ่ง ถ้าอยากให้ใช้ไอคอน LINE ด้วย ให้เพิ่มไฟล์นี้
+
+```bash
+cat > ~/.local/share/applications/line-messenger-viewer.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=LINE Photo Viewer
+Exec="$HOME/.local/bin/line-linux" launch
+Icon=line-messenger
+NoDisplay=true
+StartupWMClass=linemediaplayer.exe
+EOF
+```
+
+แล้วปิด LINE และเปิดใหม่ ถ้ายังเป็นรูปเฟือง ให้ล็อกเอาต์จาก Ubuntu แล้วเข้าใหม่
+
 ### เปลี่ยน Wine แล้วแต่อาการเหมือนเดิม
 
 ถ้า Wine สองตัวมีเลขรุ่นเดียวกัน (เช่น 11.23 ทั้งคู่) line-linux จะไม่รู้ว่าเปลี่ยนแล้ว ให้ปิด LINE แล้วบังคับอัปเดต
@@ -170,7 +199,7 @@ rm ~/.local/share/line-linux/prefix/.line-linux-signed
 ~/.local/bin/line-linux uninstall
 ```
 
-คำสั่งนี้เก็บโปรแกรม LINE และข้อมูลไว้ที่ `~/.local/share/line-linux/prefix` ลบโฟลเดอร์นั้นเองได้ถ้าไม่ต้องการแล้ว
+คำสั่งนี้เก็บโปรแกรม LINE และข้อมูลไว้ที่ `~/.local/share/line-linux/prefix` ลบโฟลเดอร์นั้นเองได้ถ้าไม่ต้องการแล้ว ถ้าเพิ่มไฟล์ `line-messenger-viewer.desktop` ไว้ ให้ลบไฟล์นั้นด้วย
 
 ## สัญญาอนุญาต
 
